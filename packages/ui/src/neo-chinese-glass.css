@@ -1,0 +1,154 @@
+/**
+ * 新中式玻璃拟态 — shared tokens for 启明 surfaces.
+ * Source: neo-chinese-glass-ui (宣纸底 + 毛玻璃 + 青玉/香槟金).
+ * Forbidden: purple/pink neon glass.
+ */
+
+:root {
+  --qm-paper: #f5f0e8;
+  --qm-paper-2: #f7f3ec;
+  --qm-celadon: #dfece3;
+  --qm-jade: #6bcb9e;
+  --qm-tea: #7e9a6b;
+  --qm-dai: #2f4f4f;
+  --qm-ink: #1c1914;
+  --qm-ink-soft: #4a443c;
+  --qm-muted: #6e6659;
+  --qm-gold: #c9a96e;
+  --qm-gold-soft: rgba(201, 169, 110, 0.35);
+  --qm-cinnabar: #c23a2b;
+  --qm-glass: rgba(245, 240, 232, 0.34);
+  --qm-glass-strong: rgba(247, 243, 236, 0.55);
+  --qm-shadow: 0 12px 40px rgba(28, 25, 20, 0.08);
+  --qm-radius: 18px;
+  --qm-font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong",
+    "SimSun", Georgia, serif;
+  --qm-font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+}
+
+.qm-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  font-family: var(--qm-font-sans);
+  color: var(--qm-ink);
+  background:
+    radial-gradient(1200px 700px at 12% 8%, rgba(107, 203, 158, 0.14), transparent 55%),
+    radial-gradient(900px 600px at 88% 18%, rgba(201, 169, 110, 0.12), transparent 50%),
+    linear-gradient(165deg, var(--qm-paper) 0%, var(--qm-celadon) 48%, var(--qm-paper-2) 100%);
+}
+
+.qm-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.qm-mountains {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 42vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background:
+    linear-gradient(to top, rgba(245, 240, 232, 0.95), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 320' preserveAspectRatio='none'%3E%3Cpath fill='%232f4f4f' d='M0 320 L0 210 C80 180 140 140 220 160 C300 180 340 120 420 130 C520 145 560 90 650 110 C760 135 820 70 920 95 C1000 115 1080 150 1200 130 L1200 320 Z'/%3E%3Cpath fill='%237e9a6b' opacity='.55' d='M0 320 L0 250 C100 230 180 200 280 215 C380 230 430 180 520 190 C640 205 700 155 800 170 C900 185 980 210 1200 195 L1200 320 Z'/%3E%3C/svg%3E")
+      bottom / 100% 100% no-repeat;
+}
+
+.qm-glass {
+  background: var(--qm-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--qm-gold-soft);
+  border-radius: var(--qm-radius);
+  box-shadow: var(--qm-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.qm-glass-strong {
+  background: var(--qm-glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--qm-gold-soft);
+  border-radius: var(--qm-radius);
+  box-shadow: var(--qm-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.qm-btn {
+  appearance: none;
+  border: 1px solid rgba(47, 79, 79, 0.25);
+  background: linear-gradient(180deg, rgba(107, 203, 158, 0.35), rgba(126, 154, 107, 0.28));
+  color: var(--qm-dai);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.qm-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(47, 79, 79, 0.12);
+}
+
+.qm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.qm-btn-ghost {
+  background: transparent;
+  border-color: var(--qm-gold-soft);
+  color: var(--qm-ink-soft);
+}
+
+.qm-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  background: rgba(247, 243, 236, 0.72);
+  color: var(--qm-ink);
+  font: inherit;
+  outline: none;
+}
+
+.qm-input:focus {
+  border-color: var(--qm-jade);
+  box-shadow: 0 0 0 3px rgba(107, 203, 158, 0.2);
+}
+
+.qm-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--qm-muted);
+  letter-spacing: 0.06em;
+}
+
+.qm-seal {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--qm-cinnabar);
+  color: var(--qm-cinnabar);
+  display: grid;
+  place-items: center;
+  font-family: var(--qm-font-serif);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+}
