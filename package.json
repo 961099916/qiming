@@ -1,0 +1,25 @@
+{
+  "name": "qiming",
+  "private": true,
+  "version": "0.1.0",
+  "description": "启明 (qiming) — Jarvis-style personal assistant platform",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev:web": "pnpm --filter @qiming/web dev",
+    "dev:desktop": "pnpm --filter @qiming/desktop dev",
+    "dev:api": "pnpm --filter @qiming/service-api dev",
+    "dev:auth": "pnpm --filter @qiming/service-auth dev",
+    "dev:ai-gateway": "pnpm --filter @qiming/service-ai-gateway dev",
+    "dev:mcp-registry": "pnpm --filter @qiming/service-mcp-registry dev",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}

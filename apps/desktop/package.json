@@ -1,0 +1,36 @@
+{
+  "name": "@qiming/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "启明 desktop (Electron) empty shell",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "dev": "node ../../scripts/desktop-dev.mjs",
+    "build": "pnpm run build:renderer && pnpm run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "node ../../scripts/desktop-build-electron.mjs",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit",
+    "pack": "pnpm run build && electron-builder --config electron-builder.yml",
+    "dist": "pnpm run pack"
+  },
+  "dependencies": {
+    "@qiming/mcp-example-echo": "workspace:*",
+    "@qiming/mcp-protocol": "workspace:*",
+    "@qiming/security-policy": "workspace:*",
+    "@qiming/shared": "workspace:*",
+    "@qiming/trellis-bridge": "workspace:*",
+    "@qiming/ui": "workspace:*",
+    "electron-updater": "^6.3.9",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vue-tsc": "^2.1.10"
+  }
+}

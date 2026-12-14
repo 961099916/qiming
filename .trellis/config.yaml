@@ -1,0 +1,11 @@
+# 启明 Trellis stub — patterns adapted from 九夏; no secrets.
+# Run `trellis init` / `trellis update` later to refresh templates.
+
+session_commit_message: "chore: record journal"
+max_journal_lines: 2000
+session_auto_commit: false
+
+# channel:
+#   worker_guard:
+#     idle_timeout: 600
+#     max_live_workers: 4
