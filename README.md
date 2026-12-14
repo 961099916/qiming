@@ -66,8 +66,10 @@ Do **not** commit `.env`. Use GitHub Actions secrets for `CLOUDFLARE_*`, signing
 
 ```bash
 pnpm dev:web
-# http://127.0.0.1:5173
+# http://127.0.0.1:5173/login
 ```
+
+RBAC 演示（登录 / 权限管理 / 用户访问）与 mock→Supabase 切换说明：[`docs/rbac-auth.md`](./docs/rbac-auth.md)。
 
 ### Desktop (Electron)
 
