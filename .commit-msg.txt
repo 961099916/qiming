@@ -1,0 +1,5 @@
+feat: Phase-1 architecture and empty-shell monorepo scaffold
+
+Add docs/architecture.md plus apps (desktop/web), multi-Worker services,
+shared packages, Supabase tenant draft, example MCP component, Trellis stub,
+and draft GH Actions for Cloudflare deploy and desktop releases.

@@ -1,0 +1,24 @@
+appId: com.qiming.app
+productName: 启明
+directories:
+  output: release
+files:
+  - dist/renderer/**/*
+  - dist-electron/**/*
+  - package.json
+publish:
+  provider: github
+  owner: "961099916"
+  repo: qiming
+mac:
+  category: public.app-category.productivity
+  target:
+    - dmg
+    - zip
+win:
+  target:
+    - nsis
+linux:
+  target:
+    - AppImage
+# Code signing secrets come from CI env (CSC_*, APPLE_*) — never commit them.
