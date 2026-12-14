@@ -11,6 +11,8 @@ Jarvis-style personal assistant platform — **Phase-1 empty shell**.
 
 Architecture: [`docs/architecture.md`](./docs/architecture.md)
 
+Git / branch rules (AI-mandatory): [`docs/git-workflow.md`](./docs/git-workflow.md)
+
 ## Repository layout
 
 ```text
@@ -23,7 +25,10 @@ services/mcp-registry CF Worker — MCP catalog metadata
 packages/*            shared, auth, ui, mcp-protocol, security-policy, trellis-bridge
 mcp-components/example-echo   example controlled MCP component
 supabase/             tenant schema draft + local config
-.trellis/             Trellis project stub (九夏 patterns, no secrets)
+.trellis/             Trellis project (workflow, spec, tasks)
+.cursor/ .claude/ .codex/ .codebuddy/   Trellis IDE adapters
+.agents/skills/       shared Trellis skills (Codex + other agents)
+.workbuddy/           thin pointer — WorkBuddy uses .codebuddy/ + AGENTS.md
 .github/workflows/    CI, CF deploy draft, desktop release draft
 ```
 
@@ -32,6 +37,19 @@ supabase/             tenant schema draft + local config
 - Node.js 20+
 - [pnpm](https://pnpm.io) 9+
 - Optional: Cloudflare account + Wrangler, Supabase CLI, Trellis CLI
+
+## Trellis / multi-IDE
+
+Initialized for Cursor, Claude Code, Codex, and CodeBuddy (`trellis init … --cursor --codex --codebuddy --claude`).
+
+**WorkBuddy:** no Trellis `--workbuddy` flag. WorkBuddy reads the same `.codebuddy/` + root `AGENTS.md` + `.agents/skills/` set (see `.workbuddy/README.md`).
+
+**Codex hooks (owner machine only):** project files are under `.codex/` (`hooks.json` + scripts). Do **not** commit personal global config. The owner must:
+
+1. Set `features.hooks = true` in `~/.codex/config.toml` (Codex 0.129+; older versions: `codex_hooks = true`).
+2. Approve once via `/hooks` in Codex.
+
+Without those steps, Trellis workflow breadcrumb / native sub-agent context may not auto-inject (agents retain a pull fallback).
 
 ## Setup
 
