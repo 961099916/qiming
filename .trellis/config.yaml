@@ -1,5 +1,5 @@
-# 启明 Trellis stub — patterns adapted from 九夏; no secrets.
-# Run `trellis init` / `trellis update` later to refresh templates.
+# 启明 Trellis — patterns adapted from 九夏; no secrets.
+# Refresh IDE templates with `trellis update` when needed.
 
 session_commit_message: "chore: record journal"
 max_journal_lines: 2000
@@ -9,3 +9,33 @@ session_auto_commit: false
 #   worker_guard:
 #     idle_timeout: 600
 #     max_live_workers: 4
+
+# Auto-detected monorepo packages
+packages:
+  desktop:
+    path: apps/desktop
+  web:
+    path: apps/web
+  service-ai-gateway:
+    path: services/ai-gateway
+  service-api:
+    path: services/api
+  service-auth:
+    path: services/auth
+  service-mcp-registry:
+    path: services/mcp-registry
+  auth:
+    path: packages/auth
+  mcp-protocol:
+    path: packages/mcp-protocol
+  security-policy:
+    path: packages/security-policy
+  shared:
+    path: packages/shared
+  trellis-bridge:
+    path: packages/trellis-bridge
+  ui:
+    path: packages/ui
+  mcp-example-echo:
+    path: mcp-components/example-echo
+default_package: @qiming/desktop
