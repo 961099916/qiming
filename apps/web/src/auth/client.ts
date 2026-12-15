@@ -1,6 +1,7 @@
 import { createAuthClient, type AuthClient, type AuthMode } from "@qiming/auth";
 
-const mode = (import.meta.env.VITE_AUTH_MODE as AuthMode | undefined) ?? "mock";
+/** Production default: supabase. Mock only when VITE_AUTH_MODE=mock (unsafe). */
+const mode = (import.meta.env.VITE_AUTH_MODE as AuthMode | undefined) ?? "supabase";
 
 export const authClient: AuthClient = createAuthClient({
   mode,

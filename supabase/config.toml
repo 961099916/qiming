@@ -25,3 +25,12 @@ enable_signup = true
 [auth.email]
 enable_signup = true
 enable_confirmations = false
+
+# Custom Access Token Hook — injects qiming_rbac into JWT app_metadata
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/custom_access_token_hook"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
