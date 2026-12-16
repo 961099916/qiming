@@ -107,15 +107,44 @@ npx supabase db reset   # applies migrations/ draft
 pnpm typecheck
 ```
 
-## CI / CD drafts
+## Public deploy (Cloudflare)
 
-| Workflow | Purpose | Secrets (placeholders) |
-|----------|---------|------------------------|
+| Surface | Where it lives | URL |
+|---------|----------------|-----|
+| Web SPA (`@qiming/web`) | **Cloudflare Pages** project `qiming-web` | https://qiming-web.pages.dev |
+| API / Auth / AI / MCP | **Cloudflare Workers** | `*.961099916.workers.dev` (see below) |
+| Desktop (Electron) | **GitHub Releases only** via `release-desktop.yml` | not on Cloudflare |
+
+Workers already live:
+
+- https://qiming-api.961099916.workers.dev
+- https://qiming-auth.961099916.workers.dev
+- https://qiming-ai-gateway.961099916.workers.dev
+- https://qiming-mcp-registry.961099916.workers.dev
+
+**Local vs production (web)**
+
+- Local: `pnpm dev:web` → http://127.0.0.1:5173 (uses `.env` / `.env.example` localhost Worker URLs; default `VITE_AUTH_MODE=mock`).
+- Production Pages build injects the public `*.workers.dev` URLs above and `VITE_AUTH_MODE=mock` in CI (demo-capable). Do not commit a `.env` with secrets. For a later Supabase switch, put `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` in GitHub Variables (or Secrets for non-anon server keys on Workers only) — never bake non-anon secrets into the frontend bundle.
+
+**Trigger Cloudflare deploy**
+
+1. Push to `main` (paths under `apps/web/**`, `services/**`, `packages/**`, lockfile, or the workflow file), or
+2. GitHub → Actions → **deploy-cloudflare** → **Run workflow** (`workflow_dispatch`).
+
+Required repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. The token needs **Workers** deploy permissions **and** Account → **Cloudflare Pages → Edit** (Pages Write) for `wrangler pages deploy`.
+
+SPA deep links (`/login`, `/permissions`, `/access`) use `apps/web/public/_redirects` (`/* → /index.html` 200) for Pages fallback.
+
+## CI / CD
+
+| Workflow | Purpose | Secrets |
+|----------|---------|---------|
 | `ci.yml` | install + typecheck | — |
-| `deploy-cloudflare.yml` | deploy each Worker | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
+| `deploy-cloudflare.yml` | Workers matrix + Pages (`qiming-web`) | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
 | `release-desktop.yml` | macOS / Windows / Linux → GitHub Releases | `CSC_*`, `APPLE_*`, `GITHUB_TOKEN` |
 
-Deploy/release jobs **skip or no-op** until secrets are configured.
+Deploy/release jobs **skip** when Cloudflare secrets are missing. Desktop stays on Releases — do **not** put Electron on Cloudflare Pages.
 
 ## Security reminder
 
