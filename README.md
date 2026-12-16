@@ -94,11 +94,15 @@ pnpm dev:ai-gateway    # :8789
 pnpm dev:mcp-registry  # :8790
 ```
 
-### Supabase (optional)
+### Supabase Auth + RBAC (local)
+
+Default web auth mode is **supabase** (not mock). Handbook: [`docs/rbac-auth.md`](./docs/rbac-auth.md).
 
 ```bash
 npx supabase start
-npx supabase db reset   # applies migrations/ draft
+npx supabase db reset   # migrations + seed users (admin@qiming.local / admin123)
+npx supabase status     # copy API URL + anon key into .env
+pnpm --filter @qiming/web dev
 ```
 
 ### Typecheck
@@ -124,27 +128,27 @@ Workers already live:
 
 **Local vs production (web)**
 
-- Local: `pnpm dev:web` → http://127.0.0.1:5173 (uses `.env` / `.env.example` localhost Worker URLs; default `VITE_AUTH_MODE=mock`).
-- Production Pages build injects the public `*.workers.dev` URLs above and `VITE_AUTH_MODE=mock` in CI (demo-capable). Do not commit a `.env` with secrets. For a later Supabase switch, put `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` in GitHub Variables (or Secrets for non-anon server keys on Workers only) — never bake non-anon secrets into the frontend bundle.
+- Local: `pnpm dev:web` → http://127.0.0.1:5173 (uses `.env` / `.env.example`; default `VITE_AUTH_MODE=supabase`).
+- Production Pages build injects the public `*.workers.dev` URLs above and `VITE_AUTH_MODE=supabase` in CI. Put `VITE_SUPABASE_URL` in GitHub Variables and `VITE_SUPABASE_ANON_KEY` in Secrets — never commit keys or bake non-anon secrets into the frontend bundle.
 
 **Trigger Cloudflare deploy**
 
 1. Push to `main` (paths under `apps/web/**`, `services/**`, `packages/**`, lockfile, or the workflow file), or
 2. GitHub → Actions → **deploy-cloudflare** → **Run workflow** (`workflow_dispatch`).
 
-Required repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. The token needs **Workers** deploy permissions **and** Account → **Cloudflare Pages → Edit** (Pages Write) for `wrangler pages deploy`.
+Required repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. The token needs **Workers** deploy permissions **and** Account → **Cloudflare Pages → Edit** (Pages Write) for `wrangler pages deploy`. For live Pages login also set Variable `VITE_SUPABASE_URL` and Secret `VITE_SUPABASE_ANON_KEY`.
 
 SPA deep links (`/login`, `/permissions`, `/access`) use `apps/web/public/_redirects` (`/* → /index.html` 200) for Pages fallback.
 
 ## CI / CD
 
-| Workflow | Purpose | Secrets |
-|----------|---------|---------|
+| Workflow | Purpose | Secrets / Vars |
+|----------|---------|----------------|
 | `ci.yml` | install + typecheck | — |
-| `deploy-cloudflare.yml` | Workers matrix + Pages (`qiming-web`) | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
+| `deploy-cloudflare.yml` | Workers matrix + Pages (`qiming-web`) | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; Pages Auth: `VITE_SUPABASE_URL` (var), `VITE_SUPABASE_ANON_KEY` (secret) |
 | `release-desktop.yml` | macOS / Windows / Linux → GitHub Releases | `CSC_*`, `APPLE_*`, `GITHUB_TOKEN` |
 
-Deploy/release jobs **skip** when Cloudflare secrets are missing. Desktop stays on Releases — do **not** put Electron on Cloudflare Pages.
+Deploy/release jobs **skip** when Cloudflare secrets are missing. Pages may build without live Auth keys until Supabase vars/secrets are set. Desktop stays on Releases — do **not** put Electron on Cloudflare Pages.
 
 ## Security reminder
 

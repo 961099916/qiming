@@ -27,6 +27,16 @@ export interface RbacRole {
   slug: RbacRoleSlug;
   displayName: string;
   description?: string;
+  /** Seeded system roles (e.g. admin) cannot be deleted. */
+  isSystem?: boolean;
+}
+
+/** Role ↔ permission binding row for admin UI checkboxes. */
+export interface RolePermissionBinding {
+  roleId: string;
+  roleSlug: RbacRoleSlug;
+  permissionId: string;
+  permissionCode: PermissionCode;
 }
 
 export interface RbacPermission {

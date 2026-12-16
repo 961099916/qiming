@@ -1,16 +1,23 @@
 <script setup lang="ts">
 import { MOCK_DEMO_ACCOUNTS } from "@qiming/auth";
 import { PRODUCT_DISPLAY_NAME } from "@qiming/shared";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useSession } from "../auth/useSession";
 
-const email = ref<string>(MOCK_DEMO_ACCOUNTS[0].email);
-const password = ref<string>(MOCK_DEMO_ACCOUNTS[0].password);
+const email = ref("");
+const password = ref("");
 const error = ref("");
 const { signIn, loading, authClient } = useSession();
 const router = useRouter();
 const route = useRoute();
+
+const isMock = computed(() => authClient.mode === "mock");
+
+if (isMock.value) {
+  email.value = MOCK_DEMO_ACCOUNTS[0].email;
+  password.value = MOCK_DEMO_ACCOUNTS[0].password;
+}
 
 async function onSubmit() {
   error.value = "";
@@ -62,8 +69,8 @@ function fillDemo(account: (typeof MOCK_DEMO_ACCOUNTS)[number]) {
         </button>
       </form>
 
-      <div class="demos">
-        <p class="hint">演示账号（mock）</p>
+      <div v-if="isMock" class="demos">
+        <p class="hint">演示账号（VITE_AUTH_MODE=mock · 不安全，仅本地）</p>
         <div class="demo-row">
           <button
             v-for="account in MOCK_DEMO_ACCOUNTS"
@@ -76,6 +83,9 @@ function fillDemo(account: (typeof MOCK_DEMO_ACCOUNTS)[number]) {
           </button>
         </div>
       </div>
+      <p v-else class="hint supabase-hint">
+        使用 Supabase Auth 账号登录。本地种子：admin@qiming.local / admin123（见 docs/rbac-auth.md）
+      </p>
     </section>
   </div>
 </template>
@@ -146,6 +156,11 @@ h1 {
   color: var(--qm-muted);
   font-size: 12px;
   letter-spacing: 0.08em;
+}
+
+.supabase-hint {
+  margin-top: 18px;
+  line-height: 1.5;
 }
 
 .demo-row {
